@@ -1,5 +1,10 @@
 # 🛡️ Aegis Movement Check
 
+![Python](https://img.shields.io/badge/python-3.12-blue)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.68-FF4B4B)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-Pose-0097A7)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 A phone-first prototype of **AI movement analysis for athlete injury-risk
 screening**. Film a short squat set on your phone, open the app on the same
 Wi-Fi, and get repetitions, squat depth, tempo, left/right asymmetry, trunk
@@ -263,24 +268,10 @@ The suite covers:
 
 ---
 
-## Demo script (2 minutes)
+## License
 
-1. **Frame it honestly:** "I built this prototype in a day with AI coding tools,
-   using MediaPipe for pose estimation. The rules are simple heuristics and not
-   validated. It flags movement patterns a coach may want to review — it does
-   not predict injuries."
-2. Show the QR code, scan it, and open the app on the phone. "This is a web app
-   — no store install, no account. The phone is the camera; the laptop does the
-   analysis."
-3. Film a real side-view clip: skeleton overlay, reps, depth and tempo. Point at
-   the fatigue card: trunk lean grows in later reps.
-4. Show a front-view clip: the knee-tracking and symmetry flags become active,
-   and the app says why the side view could not measure them.
-5. Download the CSV: "the same numbers, ready for a coach's spreadsheet."
-6. Close on the limitation: "single person, fixed camera, 2D landmarks,
-   heuristic thresholds — the next step is validation with coaches."
-
-The synthetic demo is labelled in the UI; it is not real athlete data.
+Released under the [MIT License](LICENSE). The bundled MediaPipe Pose
+Landmarker Lite model is Apache-2.0 (see [`models/README.md`](models/README.md)).
 
 ---
 
