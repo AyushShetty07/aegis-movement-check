@@ -4,6 +4,7 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.68-FF4B4B)
 ![MediaPipe](https://img.shields.io/badge/MediaPipe-Pose-0097A7)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![tests](https://github.com/AyushShetty07/aegis-movement-check/actions/workflows/tests.yml/badge.svg)
 
 A phone-first prototype of **AI movement analysis for athlete injury-risk
 screening**. Film a short squat set on your phone, open the app on the same
