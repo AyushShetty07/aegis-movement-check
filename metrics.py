@@ -613,17 +613,6 @@ def build_flags(summary, reps_df, view, cfg=CONFIG):
                     "A chair-touch cue may help the athlete sit lower.",
                 )
             )
-        elif mean_depth < depth_cfg["excessive_deg"]:
-            flags.append(
-                Flag(
-                    "depth",
-                    "Squat depth",
-                    "amber",
-                    f"Very deep squats: the knees average {_fmt(mean_depth, '°')} at "
-                    "the bottom. Depth itself is not bad, but check that the "
-                    "athlete can control it without the pelvis tucking under.",
-                )
-            )
         elif sd > depth_cfg["consistency_sd_deg"]:
             flags.append(
                 Flag(

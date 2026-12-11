@@ -6,7 +6,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![tests](https://github.com/AyushShetty07/aegis-movement-check/actions/workflows/tests.yml/badge.svg)
 
-A phone-first prototype of **AI movement analysis for athlete injury-risk
+A phone-first prototype of **AI movement analysis for athlete movement
 screening**. Film a short squat set on your phone, open the app on the same
 Wi-Fi, and get repetitions, squat depth, tempo, left/right asymmetry, trunk
 lean, an inward-knee (valgus) indicator, and plain-language flags with a
@@ -14,6 +14,10 @@ traffic light.
 
 Built with Streamlit + MediaPipe Pose. The phone is the camera; the analysis
 runs on your laptop. Nothing goes to a cloud service.
+
+**How it was built:** AI coding assistants helped write and refactor the code;
+the pipeline, metric definitions, thresholds and product decisions are my own,
+and each is documented below.
 
 > ⚠️ **Prototype for demonstration only. Not a medical device and not validated
 > for clinical use.**
@@ -192,12 +196,13 @@ All values live in [`config.py`](config.py). Defaults:
 
 | Flag | Green | Amber | Red |
 | --- | --- | --- | --- |
-| Squat depth | 60–110° at the bottom | >110° (shallow) or <60° (very deep), or rep-to-rep SD >10° | — |
+| Squat depth | 60–110° at the bottom | >110° (shallow) or rep-to-rep SD >10° | — |
 | Left/right asymmetry | <10° | ≥10° | ≥20° |
 | Knee tracking (valgus) | <5% of hip width | ≥5% | ≥12% |
 | Fatigue pattern | trunk lean change <8° | ≥8° | ≥15° (needs ≥4 reps) |
 
-These are **heuristics chosen for a demo**, not clinical cut-offs.
+These are **heuristics chosen for a demo**, not clinical cut-offs. Very deep
+bottoms (below 60°) are not flagged — a deep squat is fine when it is controlled.
 
 ---
 
@@ -251,6 +256,8 @@ The suite covers:
 - The uploaded file is written to a temporary file only for MediaPipe to read,
   then deleted in a `finally` block. It is never stored or logged.
 - No personal or health data is stored; the CSV is generated in memory.
+- While the server is running, anyone on the same network who knows the URL can
+  open the app. Keep it on your own demo network, not untrusted Wi-Fi.
 - Use your own footage, or footage you have permission to use.
 
 ---

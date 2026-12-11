@@ -53,7 +53,6 @@ CONFIG = {
     "flags": {
         "depth": {
             "shallow_deg": 110.0,  # average bottom angle above this = shallow
-            "excessive_deg": 60.0,  # average bottom angle below this = very deep
             "consistency_sd_deg": 10.0,  # rep-to-rep depth SD above this = variable
         },
         "asymmetry": {
