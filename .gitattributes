@@ -1,0 +1,5 @@
+# Normalise line endings so Windows and macOS/Linux clones stay clean.
+* text=auto
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.sh  text eol=lf

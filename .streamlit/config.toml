@@ -1,0 +1,16 @@
+[server]
+# Keep this in sync with CONFIG["video"]["max_size_mb"] in config.py
+maxUploadSize = 100
+# Serves static/ at /app/static/ (PWA manifest, icons)
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#1d4ed8"
+backgroundColor = "#f6f8fc"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#0f172a"
+font = "sans serif"

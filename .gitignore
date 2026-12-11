@@ -1,0 +1,13 @@
+# Ignore local environment and generated files
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/secrets.toml
+*.csv
+
+# Uploaded videos should never be committed
+assets/*.mp4
+assets/*.mov
+assets/*.m4v
+assets/*.avi
